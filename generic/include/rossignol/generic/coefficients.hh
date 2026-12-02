@@ -11,8 +11,12 @@ public:
     to_coefficients() = default;
 
     coefficient_plane operator()(const layer& img) const;
-    coefficient_plane operator()(const coefficient_plane& img) const { return img.share(); }
+    coefficient_plane operator()(coefficient_plane& img) const { return img.share(); }
+    coefficient_plane operator()(const coefficient_plane& img) const { return img.clone(); }
 
+    /// @brief included for convenience, simply shares the input image
+    coefficient_plane operator()(image& img) const;
+    /// @brief included for convenience, simply copies the input image
     coefficient_plane operator()(const image& img) const;
 
 private:

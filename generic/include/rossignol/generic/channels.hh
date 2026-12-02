@@ -54,9 +54,13 @@ class to_channel {
 public:
     to_channel() = default;
 
-    layer operator()(const layer& img) const { return img.share(); }
+    /// @brief included for convenience, simply shares the input image
+    layer operator()(layer& img) const { return img.share(); }
+    /// @brief included for convenience, simply copies the input image
+    layer operator()(const layer& img) const { return img.clone(); }
     layer operator()(const coefficient_plane& img) const;
 
+    layer operator()(image& img) const;
     layer operator()(const image& img) const;
 
 private:

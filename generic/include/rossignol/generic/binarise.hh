@@ -21,8 +21,13 @@ public:
     binarise(binarise_method method): _method(method) {}
 
     binary_image operator()(const greyscale_image& img) const;
+
+    /// @brief included for convenience, simply shares the input image
+    binary_image operator()(binary_image& img) const;
+    /// @brief included for convenience, simply copies the input image
     binary_image operator()(const binary_image& img) const;
 
+    binary_image operator()(image& img) const;
     binary_image operator()(const image& img) const;
 
 private:

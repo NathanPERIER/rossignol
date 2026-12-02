@@ -34,8 +34,12 @@ binary_image binarise::operator()(const greyscale_image& img) const {
     return std::visit(::binarise_greyscale_impl(img), _method);
 }
 
-binary_image binarise::operator()(const binary_image& img) const {
+binary_image binarise::operator()(binary_image& img) const {
     return img.share();
+}
+
+binary_image binarise::operator()(const binary_image& img) const {
+    return img.clone();
 }
 
 binary_image binarise::operator()(const layer&) const {
@@ -44,6 +48,10 @@ binary_image binarise::operator()(const layer&) const {
 
 binary_image binarise::operator()(const coefficient_plane&) const {
     throw rol::input_error("Unable to binarise a coefficient plane (maybe convert to greyscale ?)");
+}
+
+binary_image binarise::operator()(image& img) const {
+    return std::visit([this](auto& img) -> binary_image { return operator()(img); }, img);
 }
 
 binary_image binarise::operator()(const image& img) const {

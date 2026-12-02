@@ -53,6 +53,10 @@ greyscale_image to_greyscale::operator()(const coefficient_plane& img) const {
     return rol::algo::greyscale(img);
 }
 
+greyscale_image to_greyscale::operator()(image& img) const {
+    return std::visit(*this, img);
+}
+
 greyscale_image to_greyscale::operator()(const image& img) const {
     return std::visit(*this, img);
 }

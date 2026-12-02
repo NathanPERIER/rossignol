@@ -113,6 +113,11 @@ layer to_channel::operator()(const coefficient_plane& img) const {
     return rol::algo::to_channel(img);
 }
 
+
+layer to_channel::operator()(image& img) const {
+    return std::visit([this](auto& img) -> layer { return operator()(img); }, img);
+}
+
 layer to_channel::operator()(const image& img) const {
     return std::visit([this](const auto& img) -> layer { return operator()(img); }, img);
 }
