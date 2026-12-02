@@ -3,6 +3,7 @@
 
 #include <fmt/format.h>
 
+#include "rossignol/colour/colour_traits.hh"
 #include "rossignol/utils/parsing/hex.hh"
 
 
@@ -23,6 +24,34 @@ struct rgba {
     uint8_t a = 255;
 
     bool operator==(const rgba& col) const = default;
+};
+
+
+template <>
+struct colour_traits<rol::rgb> {
+    using channel_type = uint8_t;
+    static constexpr bool has_alpha = false;
+    using with_alpha = rol::rgba;
+    static constexpr with_alpha add_alpha(const rol::rgb& col, const channel_type& value = 255) {
+        return rol::rgba{ .r = col.r, .g = col.g, .b = col.b, .a = value };
+    }
+};
+
+template <>
+struct colour_traits<rol::rgba> {
+    using channel_type = uint8_t;
+    static constexpr bool has_alpha = true;
+    static constexpr channel_type get_alpha(const rol::rgba& col) {
+        return col.a;
+    }
+    static constexpr void set_alpha(rol::rgba& col, const channel_type& value) {
+        col.a = value;
+    }
+    static constexpr rol::rgba transparent = rol::rgba { .r = 0, .g = 0, .b = 0, .a = 0 };
+    using without_alpha = rol::rgb;
+    static constexpr without_alpha remove_alpha(const rol::rgba& col) {
+        return rol::rgb{ .r = col.r, .g = col.g, .b = col.b };
+    }
 };
 
 } // namespace rol
