@@ -44,4 +44,48 @@ concept colour_with_alpha = detail::colour_with_alpha_base<Colour> && detail::co
 template <typename Colour>
 concept colour_alpha_capable = detail::colour_alpha_capable_base<Colour> && detail::colour_with_alpha_base<typename colour_traits<Colour>::with_alpha> && std::same_as<Colour, typename colour_traits<typename colour_traits<Colour>::with_alpha>::without_alpha>;
 
+
+template <colour_with_alpha Colour>
+using without_alpha_t = typename colour_traits<Colour>::without_alpha;
+
+template <colour_alpha_capable Colour>
+using with_alpha_t = typename colour_traits<Colour>::with_alpha;
+
+
+template <colour_with_alpha Colour>
+constexpr const Colour& transparent() {
+    return colour_traits<Colour>::transparent;
+}
+
+template <colour_with_alpha Colour>
+constexpr colour_channel_t<Colour> get_alpha(const Colour& col) {
+    return colour_traits<Colour>::get_alpha(col);
+}
+
+template <colour_with_alpha Colour>
+requires(std::integral<colour_channel_t<Colour>>)
+constexpr bool is_transparent(const Colour& col) {
+    return (get_alpha(col) == 0);
+}
+
+template <colour_with_alpha Colour>
+void set_alpha(Colour& col, const colour_channel_t<Colour>& alpha_value) {
+    return colour_traits<Colour>::set_alpha(col, alpha_value);
+}
+
+template <colour_with_alpha Colour>
+constexpr without_alpha_t<Colour> remove_alpha(const Colour& col) {
+    return colour_traits<Colour>::remove_alpha(col);
+}
+
+template <colour_alpha_capable Colour>
+constexpr with_alpha_t<Colour> add_alpha(const Colour& col) {
+    return colour_traits<Colour>::add_alpha(col);
+}
+
+template <colour_alpha_capable Colour>
+constexpr with_alpha_t<Colour> add_alpha(const Colour& col, const colour_channel_t<Colour>& alpha_value) {
+    return colour_traits<Colour>::add_alpha(col, alpha_value);
+}
+
 } // namespace rol
