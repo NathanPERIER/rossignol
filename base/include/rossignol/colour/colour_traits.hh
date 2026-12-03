@@ -38,6 +38,10 @@ concept colour_alpha_capable_base = rol::registered_colour<Colour> && !rol::colo
 
 namespace rol {
 
+template <registered_colour Colour>
+using colour_channel_t = typename colour_traits<Colour>::channel_type;
+
+
 template <typename Colour>
 concept colour_with_alpha = detail::colour_with_alpha_base<Colour> && detail::colour_alpha_capable_base<typename colour_traits<Colour>::without_alpha> && std::same_as<Colour, typename colour_traits<typename colour_traits<Colour>::without_alpha>::with_alpha>;
 
