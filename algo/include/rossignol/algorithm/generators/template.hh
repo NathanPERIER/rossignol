@@ -4,6 +4,7 @@
 #include <unordered_map>
 
 #include "rossignol/image/image.hh"
+#include "rossignol/utils/errors/check.hh"
 
 
 namespace rol::algo {
