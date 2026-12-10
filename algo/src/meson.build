@@ -6,7 +6,6 @@ rossignol_algo_sources = [
     'algorithm/colourmap.cc',
     'algorithm/filters.cc',
     'algorithm/greyscale.cc',
-    'algorithm/overflow.cc',
     'algorithm/rgb.cc',
     'algorithm/svg.cc',
     'algorithm/generators/random.cc'
